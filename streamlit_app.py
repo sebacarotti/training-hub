@@ -1,4 +1,5 @@
 import streamlit as st
+import streamlit.components.v1 as components
 import requests
 import html
 from pathlib import Path
@@ -1347,6 +1348,22 @@ div[class*="st-key-add_set_"] button {
     }
 }
 
+
+/* V11 compact image alignment */
+div[data-testid="stImage"] img { border-radius: 14px; }
+@media (max-width: 640px) {
+    div[class*="st-key-exercise_card_"] button {
+        min-height: 82px;
+        padding: 10px 36px 10px 14px;
+    }
+    div[class*="st-key-exercise_card_"] button p {
+        font-size: 11px;
+        line-height: 1.35;
+    }
+    .exercise-name { font-size: 25px; }
+    .exercise-category { margin-bottom: 7px; }
+    .exercise-description { font-size: 13px; line-height: 1.35; }
+}
 </style>
 """,
     unsafe_allow_html=True,
@@ -1788,35 +1805,38 @@ def render_exercise_card(item):
     we = item["workout_exercise"]
 
     name = exercise.get("name", "Esercizio")
-    code = we.get("exercise_code") or ""
-
     prescription = prescription_text(item["sets"])
-
     completed = completed_sets(item)
     total = total_sets(item)
-
     status = exercise_status(item)
+    rest = we.get("default_rest_seconds") or "—"
 
-    rest = (
-        we.get("default_rest_seconds")
-        or "—"
-    )
+    local_image = get_exercise_image(name)
+    remote_image = exercise.get("image_url")
+
+    image_col, card_col = st.columns([0.18, 0.82], gap="small", vertical_alignment="center")
+
+    with image_col:
+        if local_image:
+            st.image(str(local_image), width=76)
+        elif remote_image:
+            st.image(remote_image, width=76)
+        else:
+            st.markdown('<div style="height:76px"></div>', unsafe_allow_html=True)
 
     label = (
-        f"{code}   {name}\n"
+        f"{name}\n"
         f"{prescription}\n"
-        f"{completed}/{total} serie"
-        f"  •  ⏱ {rest}s"
-        f"  •  {status}"
+        f"{completed}/{total} serie  •  ⏱ {rest}s  •  {status}"
     )
 
-    if st.button(
-        label,
-        key=f"exercise_card_{we['id']}",
-        use_container_width=True,
-    ):
-
-        open_exercise(we["id"])
+    with card_col:
+        if st.button(
+            label,
+            key=f"exercise_card_{we['id']}",
+            use_container_width=True,
+        ):
+            open_exercise(we["id"])
 
 
 # ============================================================
@@ -2120,121 +2140,65 @@ def render_exercise():
     )
 
     # ========================================================
-    # TOP
+    # TOP / COMPACT EXERCISE HEADER
     # ========================================================
 
-    left, right = st.columns(
-        [0.78, 0.22]
+    if st.button(
+        f"‹  {workout_name.upper()}",
+        key="exercise_back_top",
+    ):
+        go("workout")
+
+    local_image = get_exercise_image(raw_exercise_name)
+    remote_image = exercise.get("image_url")
+    description = exercise.get("description")
+    coach_notes = we.get("coach_notes")
+
+    image_col, info_col = st.columns(
+        [0.30, 0.70],
+        gap="medium",
+        vertical_alignment="top",
     )
 
-    with left:
+    with image_col:
+        if local_image:
+            st.image(str(local_image), use_container_width=True)
+        elif remote_image:
+            st.image(remote_image, use_container_width=True)
+        else:
+            st.markdown(
+                '<div class="exercise-media-placeholder" style="height:145px;display:flex;align-items:center;justify-content:center;border:1px solid #303640;border-radius:16px;">IMMAGINE</div>',
+                unsafe_allow_html=True,
+            )
 
-        if st.button(
-            f"‹  {workout_name.upper()}",
-            key="exercise_back_top",
-        ):
-            go("workout")
-
-    with right:
-
+    with info_col:
         st.markdown(
-            (
-                '<div class="exercise-code">'
-                f'{exercise_code}'
-                '</div>'
-            ),
+            f'<div class="exercise-name" style="margin-top:0">{exercise_name}</div>'
+            f'<div class="exercise-category">{category}</div>',
             unsafe_allow_html=True,
         )
 
-    # ========================================================
-    # TITLE
-    # ========================================================
+        if description:
+            st.markdown(
+                f'<div class="exercise-description" style="margin-top:4px;margin-bottom:8px">{safe(description)}</div>',
+                unsafe_allow_html=True,
+            )
 
-    st.markdown(
-        (
-            f'<div class="exercise-name">'
-            f'{exercise_name}'
-            '</div>'
+        if coach_notes:
+            st.markdown(
+                '<div class="coach-note" style="margin-top:6px">'
+                '<span class="coach-note-label">NOTA COACH</span> '
+                f'<span>{safe(coach_notes)}</span>'
+                '</div>',
+                unsafe_allow_html=True,
+            )
 
-            f'<div class="exercise-category">'
-            f'{category}'
-            '</div>'
-        ),
-        unsafe_allow_html=True,
-    )
-
-    # ========================================================
-    # IMAGE
-    # ========================================================
-
-    local_image = get_exercise_image(
-        raw_exercise_name
-    )
-
-    remote_image = exercise.get(
-        "image_url"
-    )
-
-    if local_image:
-
-        st.image(
-            str(local_image),
-            use_container_width=True,
-        )
-
-    elif remote_image:
-
-        st.image(
-            remote_image,
-            use_container_width=True,
-        )
-
-    else:
-
-        st.markdown(
-            (
-                '<div class="exercise-media">'
-                '<div class="exercise-media-placeholder">'
-                'IMMAGINE ESERCIZIO'
-                '</div>'
-                '</div>'
-            ),
-            unsafe_allow_html=True,
-        )
-
-    # ========================================================
-    # VIDEO
-    # ========================================================
-
-    video_url = exercise.get(
-        "video_url"
-    )
-
+    video_url = exercise.get("video_url")
     if video_url:
-
         st.link_button(
             "▶ GUARDA VIDEO",
             video_url,
             use_container_width=True,
-        )
-
-    # ========================================================
-    # DESCRIPTION
-    # ========================================================
-
-    description = exercise.get(
-        "description"
-    )
-
-    if description:
-
-        st.markdown(
-            (
-                '<div class="exercise-description">'
-                f'{safe(description)}'
-                '</div>'
-            ),
-            unsafe_allow_html=True,
         )
 
     # ========================================================
@@ -2440,31 +2404,6 @@ def render_exercise():
         )
 
     # ========================================================
-    # COACH NOTE
-    # ========================================================
-
-    coach_notes = we.get(
-        "coach_notes"
-    )
-
-    if coach_notes:
-
-        st.markdown(
-            (
-                '<div class="coach-note">'
-
-                '<div class="coach-note-title">'
-                '🏷 NOTA COACH'
-                '</div>'
-
-                '<div class="coach-note-text">'
-                f'{safe(coach_notes)}'
-                '</div>'
-
-                '</div>'
-            ),
-            unsafe_allow_html=True,
-        )
 
     # ========================================================
     # NEXT EXERCISE
