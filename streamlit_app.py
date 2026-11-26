@@ -1,14 +1,10 @@
 import streamlit as st
-import re
-import base64
-import mimetypes
-import streamlit.components.v1 as components
 import requests
 import html
 from pathlib import Path
 
 # ============================================================
-# TRAINING HUB V10.1 RESPONSIVE
+# TRAINING HUB V9
 # IMMAGINI + TABELLA SEMPLIFICATA
 # SERIE | RIPETIZIONI | CARICO | ✓
 # ============================================================
@@ -29,7 +25,7 @@ HEADERS = {
 }
 
 BASE_DIR = Path(__file__).resolve().parent
-IMAGES_DIR = BASE_DIR
+IMAGES_DIR = BASE_DIR / "images"
 
 
 # ============================================================
@@ -552,11 +548,11 @@ body,
 
 div[class*="st-key-exercise_card_"] button {
     width: 100%;
-    min-height: 72px;
+    min-height: 94px;
 
     position: relative;
 
-    padding: 8px 38px 8px 12px;
+    padding: 12px 45px 12px 22px;
 
     overflow: hidden;
 
@@ -599,16 +595,14 @@ div[class*="st-key-exercise_card_"] button p {
 ============================================================ */
 
 .exercise-code {
-    width: 64px;
-    height: 38px;
-    margin-left: auto;
-    padding: 0 10px;
+    height: 42px;
+    padding: 0 13px;
 
     display: flex;
     align-items: center;
     justify-content: center;
 
-    border-radius: 12px;
+    border-radius: 14px;
     border: 1px solid #ff3d46;
 
     background:
@@ -625,18 +619,18 @@ div[class*="st-key-exercise_card_"] button p {
 }
 
 .exercise-name {
-    margin-top: 3px;
-    margin-bottom: 1px;
+    margin-top: 12px;
+    margin-bottom: 5px;
 
     color: white;
 
-    font-size: 29px;
+    font-size: 32px;
     font-weight: 950;
     line-height: 1.05;
 }
 
 .exercise-category {
-    margin-bottom: 8px;
+    margin-bottom: 15px;
 
     color: #8c949f;
     font-size: 14px;
@@ -706,59 +700,6 @@ div[class*="st-key-exercise_card_"] button p {
     color: #727b86;
     font-size: 13px;
     font-weight: 800;
-}
-
-
-/* V9.4 - compact square exercise preview */
-div[class*="st-key-exercise_image_"] {
-    width: 138px;
-    height: 138px;
-    margin: 2px 0 6px 0;
-    overflow: hidden;
-    border-radius: 15px;
-    border: 1px solid #303640;
-    background: #0d1013;
-}
-
-div[class*="st-key-exercise_image_"] [data-testid="stImage"],
-div[class*="st-key-exercise_image_"] [data-testid="stImageContainer"] {
-    width: 138px !important;
-    height: 138px !important;
-}
-
-div[class*="st-key-exercise_image_"] img {
-    width: 138px !important;
-    height: 138px !important;
-    object-fit: cover !important;
-    object-position: center center !important;
-    display: block !important;
-    margin: 0 !important;
-}
-
-/* Small thumbnail in workout exercise list */
-div[class*="st-key-workout_thumb_"] {
-    width: 62px;
-    height: 62px;
-    margin: 0;
-    overflow: hidden;
-    border-radius: 12px;
-    border: 1px solid #303640;
-    background: #0d1013;
-}
-
-div[class*="st-key-workout_thumb_"] [data-testid="stImage"],
-div[class*="st-key-workout_thumb_"] [data-testid="stImageContainer"] {
-    width: 62px !important;
-    height: 62px !important;
-}
-
-div[class*="st-key-workout_thumb_"] img {
-    width: 62px !important;
-    height: 62px !important;
-    object-fit: cover !important;
-    object-position: center center !important;
-    display: block !important;
-    margin: 0 !important;
 }
 
 .exercise-description {
@@ -1278,98 +1219,11 @@ div[class*="st-key-add_set_"] button {
     }
 
     .exercise-name {
-        margin-top: 1px;
-        font-size: 25px;
-        line-height: 1.05;
-    }
-
-    .exercise-category {
-        margin-top: 2px;
-        margin-bottom: 5px;
-        font-size: 12px;
-    }
-
-    .exercise-code {
-        width: 58px;
-        height: 34px;
-        padding: 0 8px;
-        border-radius: 11px;
-        font-size: 12px;
-    }
-
-    div[class*="st-key-exercise_image_"] {
-        width: 92px;
-        height: 92px;
-        margin: 0 0 4px 0;
-        border-radius: 12px;
-    }
-
-    div[class*="st-key-exercise_image_"] [data-testid="stImage"],
-    div[class*="st-key-exercise_image_"] [data-testid="stImageContainer"],
-    div[class*="st-key-exercise_image_"] img {
-        width: 92px !important;
-        height: 92px !important;
-    }
-
-    div[class*="st-key-workout_thumb_"] {
-        width: 54px;
-        height: 54px;
-        border-radius: 10px;
-    }
-
-    div[class*="st-key-workout_thumb_"] [data-testid="stImage"],
-    div[class*="st-key-workout_thumb_"] [data-testid="stImageContainer"],
-    div[class*="st-key-workout_thumb_"] img {
-        width: 54px !important;
-        height: 54px !important;
+        font-size: 30px;
     }
 
     .exercise-description {
-        margin-top: 4px;
-        margin-bottom: 8px;
-        font-size: 11px;
-        line-height: 1.3;
-    }
-
-    .set-title-row {
-        margin-top: 2px;
-        margin-bottom: 4px;
-    }
-
-    .set-title {
-        font-size: 13px;
-    }
-
-    div[class*="st-key-set_header_"] {
-        min-height: 25px !important;
-        margin-bottom: 3px !important;
-    }
-
-    .set-header-cell {
-        min-height: 25px !important;
-        font-size: 7px !important;
-    }
-
-    div[class*="st-key-setrow_"] {
-        margin-bottom: 4px !important;
-        padding: 3px !important;
-    }
-
-    .set-number-box {
-        height: 30px;
-    }
-
-    div[class*="st-key-setrow_"] [data-testid="stNumberInput"] input {
-        height: 30px !important;
-        min-height: 30px !important;
-    }
-
-    div[class*="st-key-setrow_"] [data-testid="stNumberInput"] button {
-        height: 30px !important;
-    }
-
-    div[class*="st-key-setrow_"] [data-testid="stCheckbox"] {
-        min-height: 30px !important;
+        margin-bottom: 20px;
     }
 
     div[class*="st-key-set_header_"]
@@ -1503,28 +1357,6 @@ div[class*="st-key-add_set_"] button {
 # HELPERS
 # ============================================================
 
-
-def image_data_uri(path):
-    """Convert a local exercise image to a data URI for compact HTML cards."""
-    if not path:
-        return ""
-    try:
-        p = Path(path)
-        if not p.exists():
-            return ""
-        mime = mimetypes.guess_type(str(p))[0] or "image/png"
-        encoded = base64.b64encode(p.read_bytes()).decode("ascii")
-        return f"data:{mime};base64,{encoded}"
-    except Exception:
-        return ""
-
-
-def display_exercise_name(name):
-    """Human-facing exercise name: no A1/A2/B1/B2/C1 codes."""
-    if not name:
-        return ""
-    return re.sub(r"^[A-Z]\d+\s*[-–—:]?\s*", "", str(name)).strip()
-
 def safe(value):
 
     if value is None:
@@ -1532,49 +1364,6 @@ def safe(value):
 
     return html.escape(str(value))
 
-
-
-def reset_scroll_top():
-    """Force Streamlit's page container back to the top after exercise navigation."""
-    components.html(
-        """
-        <script>
-        (function () {
-            function goTop() {
-                try {
-                    window.parent.scrollTo(0, 0);
-                } catch (e) {}
-
-                try {
-                    const doc = window.parent.document;
-                    const selectors = [
-                        '[data-testid="stAppViewContainer"]',
-                        '[data-testid="stMain"]',
-                        'section.main',
-                        '.main'
-                    ];
-
-                    selectors.forEach((selector) => {
-                        const el = doc.querySelector(selector);
-                        if (el) {
-                            el.scrollTop = 0;
-                            if (typeof el.scrollTo === 'function') {
-                                el.scrollTo({top: 0, left: 0, behavior: 'instant'});
-                            }
-                        }
-                    });
-                } catch (e) {}
-            }
-
-            goTop();
-            setTimeout(goTop, 50);
-            setTimeout(goTop, 180);
-        })();
-        </script>
-        """,
-        height=0,
-        width=0,
-    )
 
 def go(screen):
 
@@ -1781,7 +1570,6 @@ def open_exercise(we_id):
     st.session_state.selected_exercise = we_id
     st.session_state.training_started = True
     st.session_state.screen = "exercise"
-    st.session_state.reset_exercise_scroll = True
 
     st.rerun()
 
@@ -1992,55 +1780,35 @@ def render_exercise_card(item):
     exercise = item["exercise"]
     we = item["workout_exercise"]
 
-    raw_name = exercise.get("name", "Esercizio")
-    name = display_exercise_name(raw_name)
+    name = exercise.get("name", "Esercizio")
+    code = we.get("exercise_code") or ""
 
     prescription = prescription_text(item["sets"])
+
     completed = completed_sets(item)
     total = total_sets(item)
-    status = exercise_status(item)
-    rest = we.get("default_rest_seconds") or "—"
 
-    label = (
-        f"{name}\n"
-        f"{prescription}\n"
-        f"{completed}/{total} serie  •  ⏱ {rest}s  •  {status}"
+    status = exercise_status(item)
+
+    rest = (
+        we.get("default_rest_seconds")
+        or "—"
     )
 
-    thumb_path = get_exercise_image(raw_name)
-    thumb_uri = image_data_uri(thumb_path)
-
-    if thumb_uri:
-        st.markdown(
-            f"""
-            <style>
-            div.st-key-exercise_card_{we['id']} button {{
-                background-image: url("{thumb_uri}") !important;
-                background-repeat: no-repeat !important;
-                background-size: 58px 58px !important;
-                background-position: 12px center !important;
-                padding-left: 84px !important;
-                min-height: 76px !important;
-            }}
-            @media (max-width: 700px) {{
-                div.st-key-exercise_card_{we['id']} button {{
-                    background-size: 52px 52px !important;
-                    background-position: 10px center !important;
-                    padding-left: 72px !important;
-                    padding-right: 30px !important;
-                    min-height: 70px !important;
-                }}
-            }}
-            </style>
-            """,
-            unsafe_allow_html=True,
-        )
+    label = (
+        f"{code}   {name}\n"
+        f"{prescription}\n"
+        f"{completed}/{total} serie"
+        f"  •  ⏱ {rest}s"
+        f"  •  {status}"
+    )
 
     if st.button(
         label,
         key=f"exercise_card_{we['id']}",
         use_container_width=True,
     ):
+
         open_exercise(we["id"])
 
 
@@ -2162,6 +1930,11 @@ def render_workout():
 # SERIE | RIPETIZIONI | CARICO | ✓
 # ============================================================
 
+def _sync_set_widget(persistent_key, widget_key):
+    """Copy a visible widget value into a persistent session-state key."""
+    st.session_state[persistent_key] = st.session_state[widget_key]
+
+
 def render_set_row(
     we_id,
     set_number,
@@ -2170,6 +1943,8 @@ def render_set_row(
     extra=False,
 ):
 
+    # Persistent keys: these survive even when the exercise widget
+    # disappears while the athlete navigates to another screen.
     kg_key = get_set_key(
         we_id,
         set_number,
@@ -2188,6 +1963,13 @@ def render_set_row(
         "done",
     )
 
+    # Temporary widget keys. Streamlit may remove these when the widget
+    # is not rendered, so they are deliberately separated from the
+    # persistent workout state above.
+    kg_widget_key = f"_widget_{kg_key}"
+    reps_widget_key = f"_widget_{reps_key}"
+    done_widget_key = f"_widget_{done_key}"
+
     if kg_key not in st.session_state:
         st.session_state[kg_key] = float(
             default_weight or 0
@@ -2196,6 +1978,26 @@ def render_set_row(
     if reps_key not in st.session_state:
         st.session_state[reps_key] = int(
             default_reps or 0
+        )
+
+    if done_key not in st.session_state:
+        st.session_state[done_key] = False
+
+    # Every time the exercise page is rebuilt, restore the visible
+    # controls from the persistent workout state.
+    if kg_widget_key not in st.session_state:
+        st.session_state[kg_widget_key] = float(
+            st.session_state[kg_key]
+        )
+
+    if reps_widget_key not in st.session_state:
+        st.session_state[reps_widget_key] = int(
+            st.session_state[reps_key]
+        )
+
+    if done_widget_key not in st.session_state:
+        st.session_state[done_widget_key] = bool(
+            st.session_state[done_key]
         )
 
     with st.container(
@@ -2238,7 +2040,9 @@ def render_set_row(
                 "RIPETIZIONI",
                 min_value=0,
                 step=1,
-                key=reps_key,
+                key=reps_widget_key,
+                on_change=_sync_set_widget,
+                args=(reps_key, reps_widget_key),
                 label_visibility="collapsed",
             )
 
@@ -2248,7 +2052,9 @@ def render_set_row(
                 "CARICO",
                 min_value=0.0,
                 step=2.5,
-                key=kg_key,
+                key=kg_widget_key,
+                on_change=_sync_set_widget,
+                args=(kg_key, kg_widget_key),
                 label_visibility="collapsed",
             )
 
@@ -2256,7 +2062,9 @@ def render_set_row(
 
             st.checkbox(
                 "✓",
-                key=done_key,
+                key=done_widget_key,
+                on_change=_sync_set_widget,
+                args=(done_key, done_widget_key),
                 label_visibility="collapsed",
             )
 
@@ -2266,10 +2074,6 @@ def render_set_row(
 # ============================================================
 
 def render_exercise():
-
-    if st.session_state.pop("reset_exercise_scroll", False):
-        reset_scroll_top()
-
 
     we_id = st.session_state.selected_exercise
 
@@ -2298,78 +2102,132 @@ def render_exercise():
         raw_exercise_name
     )
 
+    exercise_code = safe(
+        we.get("exercise_code")
+        or ""
+    )
+
     category = safe(
         exercise.get("category")
         or ""
     )
 
-    description = exercise.get("description")
-    coach_notes = we.get("coach_notes")
-
     # ========================================================
-    # TOP NAVIGATION
+    # TOP
     # ========================================================
 
-    if st.button(
-        f"‹  {workout_name.upper()}",
-        key="exercise_back_top",
-    ):
-        go("workout")
+    left, right = st.columns(
+        [0.78, 0.22]
+    )
 
-    # ========================================================
-    # COMPACT EXERCISE HERO
-    # ========================================================
+    with left:
 
-    local_image = get_exercise_image(raw_exercise_name)
-    remote_image = exercise.get("image_url")
-    hero_uri = image_data_uri(local_image)
+        if st.button(
+            f"‹  {workout_name.upper()}",
+            key="exercise_back_top",
+        ):
+            go("workout")
 
-    image_html = ""
-    if hero_uri:
-        image_html = f'<img class="exercise-hero-img" src="{hero_uri}" alt="{exercise_name}">'
-    elif remote_image:
-        image_html = f'<img class="exercise-hero-img" src="{safe(remote_image)}" alt="{exercise_name}">'
-    else:
-        image_html = '<div class="exercise-hero-placeholder">🏋️</div>'
+    with right:
 
-    description_html = ""
-    if description:
-        description_html = (
-            '<div class="exercise-hero-description">'
-            f'{safe(description)}'
-            '</div>'
+        st.markdown(
+            (
+                '<div class="exercise-code">'
+                f'{exercise_code}'
+                '</div>'
+            ),
+            unsafe_allow_html=True,
         )
 
-    note_html = ""
-    if coach_notes:
-        note_html = (
-            '<div class="exercise-hero-note">'
-            '<span>NOTA COACH</span> '
-            f'{safe(coach_notes)}'
-            '</div>'
-        )
+    # ========================================================
+    # TITLE
+    # ========================================================
 
     st.markdown(
         (
-            '<div class="exercise-hero">'
-            f'{image_html}'
-            '<div class="exercise-hero-info">'
-            f'<div class="exercise-hero-name">{exercise_name}</div>'
-            f'<div class="exercise-hero-category">{category}</div>'
-            f'{description_html}'
-            f'{note_html}'
+            f'<div class="exercise-name">'
+            f'{exercise_name}'
             '</div>'
+
+            f'<div class="exercise-category">'
+            f'{category}'
             '</div>'
         ),
         unsafe_allow_html=True,
     )
 
-    video_url = exercise.get("video_url")
+    # ========================================================
+    # IMAGE
+    # ========================================================
+
+    local_image = get_exercise_image(
+        raw_exercise_name
+    )
+
+    remote_image = exercise.get(
+        "image_url"
+    )
+
+    if local_image:
+
+        st.image(
+            str(local_image),
+            use_container_width=True,
+        )
+
+    elif remote_image:
+
+        st.image(
+            remote_image,
+            use_container_width=True,
+        )
+
+    else:
+
+        st.markdown(
+            (
+                '<div class="exercise-media">'
+                '<div class="exercise-media-placeholder">'
+                'IMMAGINE ESERCIZIO'
+                '</div>'
+                '</div>'
+            ),
+            unsafe_allow_html=True,
+        )
+
+    # ========================================================
+    # VIDEO
+    # ========================================================
+
+    video_url = exercise.get(
+        "video_url"
+    )
+
     if video_url:
+
         st.link_button(
             "▶ GUARDA VIDEO",
             video_url,
             use_container_width=True,
+        )
+
+    # ========================================================
+    # DESCRIPTION
+    # ========================================================
+
+    description = exercise.get(
+        "description"
+    )
+
+    if description:
+
+        st.markdown(
+            (
+                '<div class="exercise-description">'
+                f'{safe(description)}'
+                '</div>'
+            ),
+            unsafe_allow_html=True,
         )
 
     # ========================================================
@@ -2527,6 +2385,33 @@ def render_exercise():
         )
 
     # ========================================================
+    # COACH NOTE
+    # ========================================================
+
+    coach_notes = we.get(
+        "coach_notes"
+    )
+
+    if coach_notes:
+
+        st.markdown(
+            (
+                '<div class="coach-note">'
+
+                '<div class="coach-note-title">'
+                '🏷 NOTA COACH'
+                '</div>'
+
+                '<div class="coach-note-text">'
+                f'{safe(coach_notes)}'
+                '</div>'
+
+                '</div>'
+            ),
+            unsafe_allow_html=True,
+        )
+
+    # ========================================================
     # NEXT EXERCISE
     # ========================================================
 
@@ -2612,283 +2497,6 @@ def render_exercise():
 
 
 # ============================================================
-
-st.markdown(r'''<style>
-/* =========================================================
-   V10 MOBILE COMPACT
-   ========================================================= */
-
-/* Remove visible exercise-code pills/labels */
-div[class*="st-key-exercise_code_"],
-.exercise-code,
-.exercise-code-pill,
-.code-pill {
-    display: none !important;
-}
-
-/* Workout list: compact integrated row */
-div[class*="st-key-workout_thumb_"] {
-    width: 58px !important;
-    height: 58px !important;
-    margin: 0 !important;
-    border-radius: 11px !important;
-}
-div[class*="st-key-workout_thumb_"] [data-testid="stImage"],
-div[class*="st-key-workout_thumb_"] [data-testid="stImageContainer"],
-div[class*="st-key-workout_thumb_"] img {
-    width: 58px !important;
-    height: 58px !important;
-    object-fit: cover !important;
-    border-radius: 11px !important;
-}
-
-div[class*="st-key-exercise_card_"] button {
-    min-height: 66px !important;
-    padding-top: 7px !important;
-    padding-bottom: 7px !important;
-    border-radius: 16px !important;
-}
-
-/* Detail: compact square visual */
-div[class*="st-key-exercise_image_"] {
-    width: 104px !important;
-    height: 104px !important;
-    margin: 0 0 5px 0 !important;
-    border-radius: 13px !important;
-}
-div[class*="st-key-exercise_image_"] [data-testid="stImage"],
-div[class*="st-key-exercise_image_"] [data-testid="stImageContainer"],
-div[class*="st-key-exercise_image_"] img {
-    width: 104px !important;
-    height: 104px !important;
-    object-fit: cover !important;
-    border-radius: 13px !important;
-}
-
-.exercise-name {
-    font-size: 27px !important;
-    line-height: 1.03 !important;
-    margin: 1px 0 1px 0 !important;
-}
-.exercise-category {
-    margin: 0 0 4px 0 !important;
-    font-size: 12px !important;
-}
-.exercise-description {
-    margin-top: 4px !important;
-    margin-bottom: 7px !important;
-    font-size: 13px !important;
-    line-height: 1.3 !important;
-}
-
-/* Sets: denser mobile-app proportions */
-div[class*="st-key-setrow_"] {
-    margin-bottom: 5px !important;
-}
-div[class*="st-key-setrow_"] [data-testid="stNumberInput"] input {
-    min-height: 30px !important;
-    height: 30px !important;
-    padding-top: 2px !important;
-    padding-bottom: 2px !important;
-}
-.set-number-box {
-    min-height: 30px !important;
-    height: 30px !important;
-}
-
-/* Recovery card: less vertical space */
-.recovery-card,
-.recovery-box,
-div[class*="recovery"] {
-    min-height: 64px !important;
-}
-
-/* Mobile */
-@media (max-width: 700px) {
-    .block-container {
-        padding-top: 0.55rem !important;
-        padding-bottom: 5.2rem !important;
-    }
-
-    div[class*="st-key-workout_thumb_"] {
-        width: 52px !important;
-        height: 52px !important;
-    }
-    div[class*="st-key-workout_thumb_"] [data-testid="stImage"],
-    div[class*="st-key-workout_thumb_"] [data-testid="stImageContainer"],
-    div[class*="st-key-workout_thumb_"] img {
-        width: 52px !important;
-        height: 52px !important;
-    }
-
-    div[class*="st-key-exercise_card_"] button {
-        min-height: 60px !important;
-        font-size: 13px !important;
-    }
-
-    div[class*="st-key-exercise_image_"] {
-        width: 86px !important;
-        height: 86px !important;
-    }
-    div[class*="st-key-exercise_image_"] [data-testid="stImage"],
-    div[class*="st-key-exercise_image_"] [data-testid="stImageContainer"],
-    div[class*="st-key-exercise_image_"] img {
-        width: 86px !important;
-        height: 86px !important;
-    }
-
-    .exercise-name {
-        font-size: 24px !important;
-    }
-    .exercise-description {
-        font-size: 12px !important;
-        margin-bottom: 5px !important;
-    }
-
-    div[class*="st-key-setrow_"] [data-testid="stNumberInput"] input {
-        min-height: 28px !important;
-        height: 28px !important;
-        font-size: 12px !important;
-    }
-    .set-number-box {
-        min-height: 28px !important;
-        height: 28px !important;
-    }
-}
-</style>
-''' , unsafe_allow_html=True)
-
-
-
-st.markdown(
-    """
-    <style>
-    .exercise-code, .exercise-code-pill,
-    div[class*="st-key-exercise_code_"] { display: none !important; }
-
-    div[class*="st-key-exercise_card_"] button {
-        text-align: left !important;
-        white-space: pre-line !important;
-        border-radius: 16px !important;
-        line-height: 1.35 !important;
-        font-size: 14px !important;
-    }
-
-    div[class*="st-key-workout_thumb_"] { display: none !important; }
-
-    .exercise-hero {
-        display: flex;
-        align-items: stretch;
-        gap: 14px;
-        width: 100%;
-        margin: 8px 0 10px 0;
-        padding: 10px;
-        border: 1px solid #2f353d;
-        border-radius: 16px;
-        background: #12161b;
-        box-sizing: border-box;
-    }
-
-    .exercise-hero-img, .exercise-hero-placeholder {
-        width: 118px; height: 118px; flex: 0 0 118px;
-        border-radius: 12px; object-fit: cover; object-position: center;
-        background: #0d1013;
-    }
-
-    .exercise-hero-placeholder {
-        display:flex; align-items:center; justify-content:center; font-size:28px;
-    }
-
-    .exercise-hero-info {
-        min-width:0; display:flex; flex-direction:column; justify-content:center;
-    }
-
-    .exercise-hero-name {
-        color:#fff; font-size:25px; line-height:1.05; font-weight:900; margin-bottom:3px;
-    }
-
-    .exercise-hero-category {
-        color:#9aa5b2; font-size:12px; margin-bottom:7px;
-    }
-
-    .exercise-hero-description {
-        color:#c3cad2; font-size:13px; line-height:1.3; margin-bottom:7px;
-    }
-
-    .exercise-hero-note {
-        color:#d7dce2; font-size:12px; line-height:1.3; padding:6px 8px;
-        border-left:3px solid #ff3d49; background:#171b21; border-radius:7px;
-    }
-
-    .exercise-hero-note span {
-        color:#ff4b55; font-weight:900; font-size:10px; letter-spacing:.08em;
-    }
-
-    .set-title-row { margin-top:8px !important; margin-bottom:4px !important; }
-    div[class*="st-key-setrow_"] { margin-bottom:4px !important; }
-
-    .rest-panel {
-        margin-top:8px !important; margin-bottom:8px !important;
-        min-height:64px !important; padding-top:8px !important; padding-bottom:8px !important;
-    }
-
-    @media (max-width:700px) {
-        .block-container {
-            padding-top:.45rem !important; padding-left:1rem !important;
-            padding-right:1rem !important; padding-bottom:5.3rem !important;
-        }
-
-        div[class*="st-key-exercise_card_"] button {
-            min-height:68px !important; font-size:12px !important;
-            line-height:1.28 !important; border-radius:15px !important;
-        }
-
-        .exercise-hero {
-            gap:9px; margin:5px 0 7px 0; padding:7px; border-radius:14px;
-        }
-
-        .exercise-hero-img, .exercise-hero-placeholder {
-            width:84px; height:84px; flex-basis:84px; border-radius:10px;
-        }
-
-        .exercise-hero-name {
-            font-size:19px; line-height:1.02; margin-bottom:2px;
-        }
-
-        .exercise-hero-category { font-size:10px; margin-bottom:3px; }
-
-        .exercise-hero-description {
-            font-size:10.5px; line-height:1.2; margin-bottom:4px;
-            display:-webkit-box; -webkit-line-clamp:2;
-            -webkit-box-orient:vertical; overflow:hidden;
-        }
-
-        .exercise-hero-note {
-            font-size:10px; line-height:1.18; padding:4px 6px;
-            display:-webkit-box; -webkit-line-clamp:2;
-            -webkit-box-orient:vertical; overflow:hidden;
-        }
-
-        .exercise-hero-note span { font-size:8px; }
-
-        .set-title-row { margin-top:5px !important; margin-bottom:2px !important; }
-        .set-title { font-size:17px !important; }
-        .set-header-cell { font-size:8px !important; }
-
-        div[class*="st-key-setrow_"] [data-testid="stNumberInput"] input {
-            height:28px !important; min-height:28px !important; font-size:11px !important;
-        }
-
-        .set-number-box { height:28px !important; min-height:28px !important; }
-
-        .rest-panel { min-height:56px !important; padding:6px 8px !important; }
-        .rest-clock { font-size:22px !important; }
-    }
-    </style>
-    """,
-    unsafe_allow_html=True,
-)
-
 # ROUTER
 # ============================================================
 
