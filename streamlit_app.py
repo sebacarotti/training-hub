@@ -1420,10 +1420,17 @@ def get_exercise_image(exercise_name):
     if not filename:
         return None
 
-    image_path = IMAGES_DIR / filename
+    # Support both repository layouts:
+    # 1) images/dead_bug.png
+    # 2) dead_bug.png next to streamlit_app.py (current GitHub layout)
+    candidates = [
+        IMAGES_DIR / filename,
+        BASE_DIR / filename,
+    ]
 
-    if image_path.exists():
-        return image_path
+    for image_path in candidates:
+        if image_path.exists():
+            return image_path
 
     return None
 
@@ -2341,7 +2348,7 @@ def render_exercise():
         st.rerun()
 
     # ========================================================
-    # RECOVERY
+    # RECOVERY - REAL COUNTDOWN TIMER
     # ========================================================
 
     rest_seconds = (
@@ -2350,38 +2357,86 @@ def render_exercise():
     )
 
     if rest_seconds:
+        timer_id = f"recovery_timer_{we_id}"
+        components.html(
+            f"""
+            <div id="{timer_id}" class="recovery-wrap">
+              <div class="recovery-label">⏱ RECUPERO</div>
+              <div class="recovery-time" id="{timer_id}_time">00:00</div>
+              <div class="recovery-actions">
+                <button id="{timer_id}_minus">-15s</button>
+                <button class="play" id="{timer_id}_play">▶</button>
+                <button id="{timer_id}_plus">+15s</button>
+              </div>
+            </div>
+            <style>
+              html, body {{ margin:0; padding:0; background:transparent; font-family:Arial,sans-serif; }}
+              .recovery-wrap {{
+                height:78px; box-sizing:border-box; border:1px solid #ff3b4d;
+                border-radius:18px; background:linear-gradient(90deg,#171116,#201013);
+                display:grid; grid-template-columns:1fr 1fr 1fr; align-items:center;
+                padding:10px 14px; color:white;
+              }}
+              .recovery-label {{ color:#ff4456; font-size:11px; font-weight:900; }}
+              .recovery-time {{ text-align:center; font-size:30px; line-height:1; font-weight:900; }}
+              .recovery-actions {{ display:flex; justify-content:flex-end; align-items:center; gap:8px; }}
+              button {{ border:1px solid #38404a; background:#222a33; color:white; border-radius:12px;
+                        height:42px; min-width:42px; font-weight:800; cursor:pointer; }}
+              button.play {{ border:none; background:#ff3b4d; border-radius:50%; width:48px; height:48px; font-size:17px; }}
+              @media(max-width:480px) {{
+                .recovery-wrap {{ grid-template-columns:.9fr .75fr 1.35fr; padding:8px 10px; }}
+                .recovery-label {{ font-size:9px; }}
+                .recovery-time {{ font-size:25px; }}
+                button {{ min-width:36px; height:38px; padding:0 6px; font-size:10px; }}
+                button.play {{ width:42px; height:42px; }}
+              }}
+            </style>
+            <script>
+            (() => {{
+              const initial = {int(rest_seconds)};
+              let remaining = initial;
+              let running = false;
+              let interval = null;
+              const timeEl = document.getElementById('{timer_id}_time');
+              const playEl = document.getElementById('{timer_id}_play');
+              const minusEl = document.getElementById('{timer_id}_minus');
+              const plusEl = document.getElementById('{timer_id}_plus');
 
-        st.markdown(
-            (
-                '<div class="rest-panel">'
-
-                '<div class="rest-left">'
-                '⏱ RECUPERO'
-                '</div>'
-
-                '<div class="rest-clock">'
-                f'{format_rest(rest_seconds)}'
-                '</div>'
-
-                '<div class="rest-actions">'
-
-                '<div class="rest-mini">'
-                '-15s'
-                '</div>'
-
-                '<div class="rest-play">'
-                '▶'
-                '</div>'
-
-                '<div class="rest-mini">'
-                '+15s'
-                '</div>'
-
-                '</div>'
-
-                '</div>'
-            ),
-            unsafe_allow_html=True,
+              function draw() {{
+                const m = Math.floor(remaining / 60);
+                const sec = remaining % 60;
+                timeEl.textContent = String(m).padStart(2,'0') + ':' + String(sec).padStart(2,'0');
+              }}
+              function stop() {{
+                running = false;
+                playEl.textContent = '▶';
+                if (interval) clearInterval(interval);
+                interval = null;
+              }}
+              function tick() {{
+                if (remaining > 0) {{ remaining -= 1; draw(); }}
+                if (remaining <= 0) {{
+                  stop();
+                  timeEl.textContent = '00:00';
+                  timeEl.style.color = '#ff4456';
+                }}
+              }}
+              playEl.onclick = () => {{
+                if (remaining <= 0) remaining = initial;
+                timeEl.style.color = 'white';
+                if (running) {{ stop(); return; }}
+                running = true; playEl.textContent = 'Ⅱ';
+                interval = setInterval(tick, 1000);
+                draw();
+              }};
+              minusEl.onclick = () => {{ remaining = Math.max(0, remaining - 15); draw(); }};
+              plusEl.onclick = () => {{ remaining += 15; timeEl.style.color='white'; draw(); }};
+              draw();
+            }})();
+            </script>
+            """,
+            height=82,
+            scrolling=False,
         )
 
     # ========================================================
